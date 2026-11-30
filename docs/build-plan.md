@@ -611,3 +611,29 @@ notifications, the two output files). The residual risk shifts to the
 mundane kind: reconciling the recovered SQL against the live schema once
 Phase 1 is built, and general integration risk of wiring several
 previously-separate scripts into one coherent flow for the first time.
+
+---
+
+## 30 Nov 2026 — Handoff to Claude Code: baseline and security
+
+`docs/spec.md` is now the refreshed handoff spec and is the current truth
+where this log disagrees with it.
+
+- **Baseline.** The live database's 17 migrations are committed under their
+  original versions, each checked against the stored SQL's MD5. The two
+  pre-existing files moved to `supabase/superseded/`. Nothing in the live
+  database sat outside the migrations.
+- **`create_match` RPC** replaces the four direct inserts in
+  `CreateMatchForm.jsx`, in one transaction. Codes are generated in the
+  database; the designated viewer (slot 2) is set at creation.
+- **Direct writes closed.** Browser roles are read-only on every table and
+  have no access to the hash tables; all writes go through SECURITY DEFINER
+  RPCs. This fixed a hole where any licensor knowing a match id could add
+  themselves as a party to another licensor's match.
+- **Decisions recorded in the spec:** SYN IDs are unique per party only, so
+  matching and results always filter by `party_id`; matching runs in the
+  background, not inside the Done request (PostgREST timeouts); the
+  `match_records` unique key is `(match_id, record_id_a, record_id_b,
+  match_scope)` per D1; D6 needs token expiry and revoke columns.
+- **Environment.** A personal cloud environment `synerdgy` allows
+  `cdn.sheetjs.com` (the xlsx tarball) and the Supabase project host.
