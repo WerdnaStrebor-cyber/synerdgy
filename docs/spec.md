@@ -598,6 +598,16 @@ Done gates stop premature or accidental submission in practice; environment
 separation (dev vs live); Supabase advisors clean; leaked-password protection;
 Vercel Pro and Supabase paid tier; rewrite rule for SPA routes.
 
+**(30 Nov) Custom domain — agreed direction, not yet done.** Serve the app on
+a subdomain (`app.synerdgy.net` or `exchange.synerdgy.net`, to choose), with
+the SiteGround site staying on `synerdgy.net` and linking to it. Steps: add
+the domain in Vercel → Settings → Domains; add the CNAME Vercel gives in
+SiteGround's DNS Zone Editor; add `vercel.json` with a rewrite of all paths
+to `index.html` so direct `/invite/:token` hits do not 404. Magic links
+follow automatically (built from `window.location.origin`). Add the domain
+to Supabase Auth's allowed URLs when Phase 7 email lands. Hobby is
+non-commercial: a paid pilot needs Vercel Pro (D7).
+
 ## Decisions (Sid, 30 Nov 2026)
 
 | # | Decision | Outcome |
