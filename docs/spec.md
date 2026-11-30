@@ -462,7 +462,15 @@ onDone?`. "Done" currently only sets local UI state.
     chronological log with later corrections stacked under earlier statements
     (e.g. the frozen-header claim in Phase 4) — treat this file as the current
     truth where they differ.
-12. **Deployment unverified.** No `vercel.json` in the repo. A client-side
+12. **Deployment unverified.** **(30 Nov)** Vercel *does* deploy `main`
+    (production build of `d4fe109`, 11 Aug) and builds a preview per PR, but
+    the project had **no environment variables**, so every deployed build
+    started with "supabaseUrl is required" and a blank page — the deployed
+    app had never worked. `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
+    were added on 30 Nov as type *Config* (not secret: the browser needs
+    both; the `VITE_` prefix must stay or Vite drops them) for Production,
+    Preview and Development. They are baked in at build time, so a change
+    needs a fresh build. No `vercel.json` in the repo. A client-side
     route such as `/invite/:token` can 404 on a direct hit on a Vercel SPA
     without a rewrite — test the deployed link before sending one to anyone.
 13. **Supabase advisors not run since August**, and "Leaked Password
@@ -600,7 +608,7 @@ Vercel Pro and Supabase paid tier; rewrite rule for SPA routes.
 | D4 | `country_display` | **Keep in clear text.** Deliberate; no personal data, useful for users to see strategy |
 | D5 | Workbook Table object | **Agreed.** Autofilter only for v1; no SheetJS Pro |
 | D6 | Magic link policy | **Agreed.** Reusable until the match completes, with expiry and licensor-side revoke |
-| D7 | Supabase/Vercel plan upgrades | **Open.** To be decided when needed; Claude Code should flag it before any real pilot or if the project pauses again. **Flagged 30 Nov: the project had paused again** |
+| D7 | Supabase/Vercel plan upgrades | **Open.** To be decided when needed; Claude Code should flag it before any real pilot or if the project pauses again. **Flagged 30 Nov: the project had paused again.** Leaked-password protection (C.2-13) also needs Supabase Pro |
 
 ---
 
