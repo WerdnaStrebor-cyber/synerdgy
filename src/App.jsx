@@ -20,7 +20,7 @@ function LicensorArea() {
         Logged in as {session.user.email}{' '}
         <button onClick={() => supabase.auth.signOut()}>Log out</button>
       </p>
-      <CreateMatchForm session={session} />
+      <CreateMatchForm />
     </div>
   )
 }
