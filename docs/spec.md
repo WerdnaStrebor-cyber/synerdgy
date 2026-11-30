@@ -470,7 +470,9 @@ onDone?`. "Done" currently only sets local UI state.
     were added on 30 Nov as type *Config* (not secret: the browser needs
     both; the `VITE_` prefix must stay or Vite drops them) for Production,
     Preview and Development. They are baked in at build time, so a change
-    needs a fresh build. No `vercel.json` in the repo. A client-side
+    needs a fresh build. `vercel.json` (added 30 Nov) rewrites every path to
+    `index.html`; before that a direct hit on `/invite/:token` returned a
+    Vercel 404 (confirmed on the preview). A client-side
     route such as `/invite/:token` can 404 on a direct hit on a Vercel SPA
     without a rewrite — test the deployed link before sending one to anyone.
 13. **Supabase advisors not run since August**, and "Leaked Password
@@ -602,8 +604,8 @@ Vercel Pro and Supabase paid tier; rewrite rule for SPA routes.
 a subdomain (`app.synerdgy.net` or `exchange.synerdgy.net`, to choose), with
 the SiteGround site staying on `synerdgy.net` and linking to it. Steps: add
 the domain in Vercel → Settings → Domains; add the CNAME Vercel gives in
-SiteGround's DNS Zone Editor; add `vercel.json` with a rewrite of all paths
-to `index.html` so direct `/invite/:token` hits do not 404. Magic links
+SiteGround's DNS Zone Editor (`vercel.json` already rewrites all paths to
+`index.html`, so direct `/invite/:token` hits work). Magic links
 follow automatically (built from `window.location.origin`). Add the domain
 to Supabase Auth's allowed URLs when Phase 7 email lands. Hobby is
 non-commercial: a paid pilot needs Vercel Pro (D7).
